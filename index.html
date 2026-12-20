@@ -1,7 +1,20 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeadHunter</title><link rel="stylesheet" href="/static/style.css"></head><body><main>
-<header><div class="brand"><b>LH</b><div><strong>LeadHunter</strong><small>Поиск потенциальных клиентов</small></div></div><span>● OpenStreetMap</span></header>
-<section class="hero"><small>LEAD RESEARCH WORKSPACE</small><h1>Находи бизнесы,<br><em>которым может пригодиться</em> разработка.</h1><p>Ищи реальные организации по городу и сфере, изучай опубликованные контакты, готовь персональные предложения и веди историю.</p></section>
-<section class="panel"><div class="head"><h2>01 / Поиск компаний</h2><span>Открытые картографические данные</span></div><div class="controls"><label>Город<input id="city" placeholder="Например, Voronezh или Tallinn"></label><label>Сфера<select id="category"><option value="all">Все организации</option><option value="restaurants">Кафе и рестораны</option><option value="shops">Магазины</option><option value="beauty">Салоны красоты</option><option value="education">Образование</option><option value="services">Офисы и услуги</option><option value="hotels">Отели</option></select></label><button id="search">Найти компании ↗</button></div><p id="status">Укажи город и запусти поиск.</p></section>
-<section><div class="head"><h2>02 / Найденные компании</h2><span id="count">0 компаний</span></div><p id="notice">Результаты появятся здесь. Наличие компании не означает, что она ищет разработчика.</p><div id="cards" class="cards"></div></section>
-<section class="panel"><div class="head"><h2>03 / История лидов</h2><button class="secondary" id="reload">Обновить</button></div><div id="history">Загрузка…</div></section><footer>Проверяй актуальность контактов. Не используй инструмент для массового спама.</main>
-<dialog id="dlg"><div class="head"><b>Черновик предложения</b><button id="close">×</button></div><p>Проверь факты и отредактируй перед отправкой.</p><textarea id="msg" rows="9"></textarea><button id="copy" class="secondary">Скопировать текст</button></dialog><script src="/static/app.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadHunter — запуск приложения</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#101827;color:#eef3fb;font:16px/1.6 system-ui,sans-serif}
+    main{max-width:680px;padding:36px;border:1px solid #334155;border-radius:20px;background:#182438}
+    h1{margin-top:0;font-size:clamp(2rem,6vw,3rem)}p{color:#c3cede}
+    a{display:inline-block;margin-top:12px;padding:12px 18px;border-radius:10px;background:#75d6b1;color:#10231d;text-decoration:none;font-weight:700}
+    small{display:block;margin-top:20px;color:#9eacc0}
+  </style>
+</head>
+<body><main>
+  <h1>LeadHunter</h1>
+  <p>Полноценная версия работает как Python-приложение. GitHub Pages не запускает серверную часть, поэтому для работы поиска и сохранения лидов нужно развернуть проект на Render.</p>
+  <a href="https://render.com/deploy?repo=https://github.com/bogdan4ik300q-arch/lem-" rel="noopener">Развернуть на Render</a>
+  <small>Используйте публичные бизнес-контакты для ручной проверки. Оценка лида — лишь подсказка, а не подтверждение спроса. Не используйте приложение для массовой рассылки.</small>
+</main></body></html>
