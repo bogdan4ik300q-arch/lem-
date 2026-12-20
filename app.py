@@ -119,17 +119,35 @@ def search():
         f'(node{selector}(area.a);way{selector}(area.a);relation{selector}(area.a);); '
         "out center tags 80;"
     )
-    try:
-        response = requests.post(
-            OVERPASS_URL,
-            data={"data": query},
-            headers={"User-Agent": "LeadHunter/1.1 (public business research tool)"},
-            timeout=(10, 45),
-        )
-        response.raise_for_status()
-        elements = response.json().get("elements", [])
-    except (requests.RequestException, ValueError):
-        return jsonify(error="OpenStreetMap не ответил или вернул некорректные данные. Попробуй позже или уточни название города."), 502
+    # Try the configured endpoint first, then public global fallbacks.
+    endpoints = list(dict.fromkeys([
+        OVERPASS_URL,
+        "https://overpass.private.coffee/api/interpreter",
+        "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+    ]))
+    elements = None
+    last_error = "неизвестная ошибка"
+    for endpoint in endpoints:
+        try:
+            response = requests.post(
+                endpoint,
+                data={"data": query},
+                headers={"User-Agent": "LeadHunter/1.2 (public business research tool)"},
+                timeout=(12, 60),
+            )
+            response.raise_for_status()
+            payload = response.json()
+            elements = payload.get("elements", [])
+            break
+        except (requests.RequestException, ValueError) as exc:
+            last_error = f"{endpoint}: {type(exc).__name__}"
+            continue
+
+    if elements is None:
+        app.logger.warning("All Overpass endpoints failed: %s", last_error)
+        return jsonify(
+            error="Сервисы OpenStreetMap сейчас не ответили. Подожди немного и попробуй снова."
+        ), 502
 
     connection = db()
     saved = 0
