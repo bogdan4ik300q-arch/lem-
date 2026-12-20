@@ -111,11 +111,19 @@ def search():
         return jsonify(error="Укажи корректное название города (от 2 до 80 символов)."), 400
 
     selector = FILTERS.get(category, FILTERS["all"])
-    # Escape user input before embedding it in the Overpass regular expression.
-    city_pattern = re.escape(city).replace('"', r'\"')
+    # Match both the local OSM name and its English name where available.
+    city_aliases = {
+        "voronezh": ["Voronezh", "Воронеж"],
+        "воронеж": ["Воронеж", "Voronezh"],
+    }
+    names = city_aliases.get(city.casefold(), [city])
+    city_patterns = "|".join(re.escape(name) for name in names)
+    city_patterns = city_patterns.replace('"', r'\"')
     query = (
         '[out:json][timeout:25]; '
-        f'area["name"~"^{city_pattern}$",i]["boundary"="administrative"]->.a; '
+        f'(area["name"~"^({city_patterns})$",i]["boundary"="administrative"];'
+        f'area["name:en"~"^({city_patterns})$",i]["boundary"="administrative"];'
+        ')->.a; '
         f'(node{selector}(area.a);way{selector}(area.a);relation{selector}(area.a);); '
         "out center tags 80;"
     )
