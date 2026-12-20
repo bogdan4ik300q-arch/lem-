@@ -9,7 +9,7 @@ from flask import Flask, g, jsonify, render_template, request
 
 app = Flask(__name__)
 DB = os.environ.get("DATABASE_PATH", "leads.db")
-OVERPASS_URL = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
+OVERPASS_URL = os.environ.get("OVERPASS_URL", "https://overpass.private.coffee/api/interpreter")
 FILTERS = {
     "all": '["name"]',
     "restaurants": '["amenity"~"restaurant|cafe|fast_food"]',
